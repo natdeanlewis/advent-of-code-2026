@@ -3,7 +3,7 @@
 input = File.readlines(File.dirname(__FILE__) + '/input.txt', chomp: true)
 
 total = 0
-colours = ['r', 'o', 'y', 'g', 'b', 'v']
+colours = %w[r o y g b v]
 
 def bfssolve(barcode, instructions, colours)
   queue = []
@@ -41,11 +41,10 @@ def can_print(instructions, barcode)
   true
 end
 
-
-for barcode in input
+input.each { |barcode|
   pp ['barcode:', barcode]
   instructions = ''
   total += bfssolve(barcode, instructions, colours)
   puts total
-end
+}
 
