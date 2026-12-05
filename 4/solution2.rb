@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 #
-input = File.readlines(File.dirname(__FILE__) + '/test_input.txt', chomp: true)
+input = File.readlines(File.dirname(__FILE__) + '/input.txt', chomp: true)
 
 input = input.join('')
 
@@ -11,50 +11,47 @@ def bfssolve(barcode, instructions, colours)
   queue = []
   visited = []
 
-  for colour in colours
-    queue.append(colour)
-  end
-
-  i = 0
-  while queue.any?
-    if i > 100000000
-      return false
-    else
-        # i += 1
+  #increase this
+  for len in 1..barcode.length
+    chunks = []
+    for j in 0...(barcode.length / len)
+      chunks.append(barcode[j*len, len])
     end
-    instructions = queue.pop
-    p instructions
-
-    # p [instructions, queue]
-    if can_print(instructions, barcode)
-      p 'yes!'
-      p instructions
-      return instructions.length
-    elsif can_print(instructions, barcode[0, instructions.length])
-      if instructions.length < barcode.length
-        for colour in colours
-          if !visited.include?(instructions + colour)
-            queue.append(instructions + colour)
-            visited.append(instructions)
+    p chunks
+    pattern = ''
+    invalid_length = false
+    for k in 0...chunks[0].length  
+      potential = ''
+      chunks.each do |chunk|
+        if chunk[k] != '?'
+          if potential != '' && potential != chunk[k]
+            p potential
+            pp ['invalid length ', len]
+            invalid_length = true
+          else
+            potential = chunk[k]
           end
         end
       end
+      if invalid_length
+        break
+      end
+
+      if potential == ''
+        pattern += '?'
+      else
+        pattern += potential
+      end
+    end
+    if !invalid_length
+      p 'valid!'
+      break
     end
   end
+  p pattern
+  return pattern.length
 end
 
-def can_print(instructions, barcode)
-  max_loops = barcode.length / instructions.length + 1
-  looped_instructions = instructions * max_loops
-
-  for i in 0...barcode.length
-    if looped_instructions[i] != barcode[i] and barcode[i] != '?'
-      return false
-    end
-  end
-
-  true
-end
 
 p ['barcode:', input]
 instructions = ''
