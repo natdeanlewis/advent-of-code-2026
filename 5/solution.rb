@@ -30,25 +30,6 @@ end
 
 reachable = ['0']
 
-# queue = []
-
-# for button in buttons
-#   queue.append([button])
-# end
-
-# for button1 in buttons
-#   for button2 in buttons
-#     queue.append([button1, button2])
-#   end
-# end
-
-# for button1 in buttons
-#   for button2 in buttons
-#     for button3 in buttons
-#       queue.append([button1, button2, button3])
-#     end
-#   end
-# end
 
 continue = true
 while continue
@@ -73,20 +54,6 @@ while continue
 
   p reachable.length
 end
-
-
-# for list in queue
-#   display = '0'
-
-#   for b in list
-#     display = operate(b, display)
-
-#   end
-
-#   if !reachable.include?(display)
-#     reachable.append(display)
-#   end
-# end
 
 reachable_ordered_ints = reachable.map{|r| r.to_i}.sort
 
