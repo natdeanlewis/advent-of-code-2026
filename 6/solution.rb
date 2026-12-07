@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 #
-input = File.readlines(File.dirname(__FILE__) + '/input.txt', chomp: true)
+input = File.readlines(File.dirname(__FILE__) + '/test_input.txt', chomp: true)
 
 dict = {}
 
@@ -101,3 +101,24 @@ end
 print_grid(grid)
 
 puts grid[size / 2][size / 2]
+coords_1, coords_2, coords_3 = []
+grid.each_with_index do |r, r_i|
+  c_i = r.index("1")
+  coords_1 = [r_i, c_i] if c_i
+end
+
+grid.each_with_index do |r, r_i|
+  c_i = r.index("2")
+  coords_2 = [r_i, c_i] if c_i
+end
+
+grid.each_with_index do |r, r_i|
+  c_i = r.index("3")
+  coords_3 = [r_i, c_i] if c_i
+end
+
+p coords_1, coords_2, coords_3
+
+coords_1 * T = [47, 30]
+coords_2 * T = [29, 59]
+coords_3 * T = [56, 35]
