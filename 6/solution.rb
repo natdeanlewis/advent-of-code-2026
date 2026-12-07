@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 #
-input = File.readlines(File.dirname(__FILE__) + '/test_input.txt', chomp: true)
+require 'matrix'
+
+input = File.readlines(File.dirname(__FILE__) + '/input.txt', chomp: true)
 
 dict = {}
 
@@ -98,10 +100,12 @@ for row in 1...size
   end
 end
 
-print_grid(grid)
+# print_grid(grid)
 
-puts grid[size / 2][size / 2]
-coords_1, coords_2, coords_3 = []
+puts 'Part 1: ',  grid[size / 2][size / 2]
+
+
+coords_1, coords_2, coords_3, coords_7, coords_2026 = []
 grid.each_with_index do |r, r_i|
   c_i = r.index("1")
   coords_1 = [r_i, c_i] if c_i
@@ -117,8 +121,21 @@ grid.each_with_index do |r, r_i|
   coords_3 = [r_i, c_i] if c_i
 end
 
-p coords_1, coords_2, coords_3
+# grid.each_with_index do |r, r_i|
+#   c_i = r.index("7")
+#   coords_7 = [r_i, c_i] if c_i
+# end
 
-coords_1 * T = [47, 30]
-coords_2 * T = [29, 59]
-coords_3 * T = [56, 35]
+grid.each_with_index do |r, r_i|
+  c_i = r.index("2026")
+  coords_2026 = [r_i, c_i] if c_i
+end
+
+start = Matrix[[coords_1[0],coords_2[0],coords_3[0]], [coords_1[1],coords_2[1],coords_3[1]], [1,1,1]]
+finish = Matrix[[47, 29, 56], [30, 59, 35], [1,1,1]]
+
+# result = finish * start.inverse * Matrix[[coords_7[0]],[coords_7[1]],[1]]
+result = finish * start.inverse * Matrix[[coords_2026[0]],[coords_2026[1]],[1]]
+
+puts 'Part 2: ', result.element(0,0).to_i.to_s + ',' + result.element(1,0).to_i.to_s
+
