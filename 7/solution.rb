@@ -2,7 +2,7 @@
 #
 require 'matrix'
 
-input = File.readlines(File.dirname(__FILE__) + '/test_input.txt', chomp: true)
+input = File.readlines(File.dirname(__FILE__) + '/input.txt', chomp: true)
 
 shovel_line = input.find{|l| l.start_with? 'SHOVEL'}
 shovel_between = shovel_line.split(' is between ')[1].split(' and ')
@@ -15,7 +15,7 @@ while unknowns.any?
     unknown_line = input.find{|l| l.start_with?(u + ' is')}
     instruction = unknown_line.split(' is ')[1]
     if instruction.start_with?('at ')
-      knowns[u] = instruction.split('at ')[1]
+      knowns[u] = instruction.split('at ')[1].split(',').map(&:to_i)
       unknowns.delete(u)
     elsif instruction.start_with?('between ')
       need_to_knows.append(unknown_line)
@@ -29,6 +29,24 @@ while unknowns.any?
   end
 end
 
-p knowns
-p need_to_knows
+# p knowns
+# p need_to_knows
 
+for i in 1..need_to_knows.length
+  n = need_to_knows[-i]
+  node, rest = n.split(' is ')
+  if rest.start_with?('between ')
+    between = rest.split('between ')[1].split(' and ')
+    knowns[node] = [knowns[between[0]][0] + knowns[between[1]][0], knowns[between[0]][1] + knowns[between[1]][1]].map{|e| e/2.0}
+  else
+    vector, from_node = rest.split(' from ')
+    vector_coords = vector.split(',').map(&:to_i)
+    knowns[node] = [knowns[from_node][0] + vector_coords[0], knowns[from_node][1] + vector_coords[1]]
+  end
+end
+
+p 'Shovel is at: '
+shovel_between = shovel_line.split(' is between ')[1].split(' and ')
+a = knowns[shovel_between[0]]
+b = knowns[shovel_between[1]]
+p [a[0] + b[0], a[1] + b[1]].map{|e| e/2.0}
