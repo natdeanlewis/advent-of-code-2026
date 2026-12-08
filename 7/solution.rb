@@ -6,9 +6,15 @@ input = File.readlines(File.dirname(__FILE__) + '/input.txt', chomp: true)
 
 shovel_line = input.find{|l| l.start_with? 'SHOVEL'}
 shovel_between = shovel_line.split(' is between ')[1].split(' and ')
-unknowns = shovel_between
-knowns = {}
 
+barrel_line = input.find{|l| l.start_with? 'X'}
+
+
+unknowns = shovel_between
+
+# unknowns = barrel_line.split(' from ')[1]
+
+knowns = {}
 need_to_knows = []
 while unknowns.any?
   for u in unknowns
