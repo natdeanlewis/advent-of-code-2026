@@ -38,10 +38,13 @@ while unknowns.any?
 
       instruction = unknown_line.split(' from ')[0]
       p instruction, u, unknown_line
-
-      need_to_knows.append(u + unknown_line.split(' is ')[1].split(' from ')[0] + ' from ' + instruction.split(' is ')[0])
-      unknowns.append(instruction.split(' from ')[1])
-      unknowns.delete(u)
+      flipped_line = u + ' is ' + unknown_line.split(' is ')[1].split(' from ')[0] + ' from ' + instruction.split(' is ')[0]
+      p flipped_line
+      # remember to invert direction!
+      input.append(flipped_line)
+      # need_to_knows.append(flipped_line)
+      # unknowns.append(instruction.split(' is ')[0])
+      # unknowns.delete(u)
       end
   end
 end
