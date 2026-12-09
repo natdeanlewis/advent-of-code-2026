@@ -10,28 +10,39 @@ shovel_between = shovel_line.split(' is between ')[1].split(' and ')
 barrel_line = input.find{|l| l.start_with? 'X'}
 
 
-unknowns = shovel_between
+# unknowns = shovel_between
 
-# unknowns = barrel_line.split(' from ')[1]
+unknowns = [barrel_line.split(' from ')[1]]
 
 knowns = {}
 need_to_knows = []
 while unknowns.any?
   for u in unknowns
-    unknown_line = input.find{|l| l.start_with?(u + ' is')}
-    instruction = unknown_line.split(' is ')[1]
-    if instruction.start_with?('at ')
-      knowns[u] = instruction.split('at ')[1].split(',').map(&:to_i)
-      unknowns.delete(u)
-    elsif instruction.start_with?('between ')
-      need_to_knows.append(unknown_line)
-      unknowns += instruction.split('between ')[1].split(' and ')
-      unknowns.delete(u)
+    unknown_line = input.find{|l| l.start_with?(u + ' is ')}
+    if unknown_line
+      instruction = unknown_line.split(' is ')[1]
+      if instruction.start_with?('at ')
+        knowns[u] = instruction.split('at ')[1].split(',').map(&:to_i)
+        unknowns.delete(u)
+      elsif instruction.start_with?('between ')
+        need_to_knows.append(unknown_line)
+        unknowns += instruction.split('between ')[1].split(' and ')
+        unknowns.delete(u)
+      else
+        need_to_knows.append(unknown_line)
+        unknowns.append(instruction.split(' from ')[1])
+        unknowns.delete(u)
+      end
     else
-      need_to_knows.append(unknown_line)
+      unknown_line = input.find{|l| l.include?(' from ' + u)}
+
+      instruction = unknown_line.split(' from ')[0]
+      p instruction, u, unknown_line
+
+      need_to_knows.append(u + unknown_line.split(' is ')[1].split(' from ')[0] + ' from ' + instruction.split(' is ')[0])
       unknowns.append(instruction.split(' from ')[1])
       unknowns.delete(u)
-    end
+      end
   end
 end
 
